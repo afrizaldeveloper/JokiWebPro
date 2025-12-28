@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JokiWeb Pro | Enterprise Digital Solution</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-mode"> <div class="main-bg"></div>
+
+    <nav class="navbar">
+        <div class="container nav-wrapper">
+            <div class="logo" onclick="navigate('home')">
+                <span class="icon">J</span>
+                <span class="text">JOKI<b>WEB.</b></span>
+            </div>
+            <ul class="nav-links">
+                <li><a onclick="navigate('home')">Home</a></li>
+                <li><a onclick="navigate('services')">Services</a></li>
+                <li><a onclick="navigate('portfolio')">Portfolio</a></li>
+                <li><a onclick="navigate('news')">News</a></li>
+                <li><button id="theme-btn" class="theme-toggle"><i class="fas fa-sun"></i></button></li>
+                <li><a onclick="navigate('contact')" class="btn-cta">Mulai Project</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main id="content-root" class="fade-in"></main>
+
+    <div id="float-home" class="float-btn hidden" onclick="navigate('home')">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

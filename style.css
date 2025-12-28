@@ -1,0 +1,86 @@
+:root {
+    --primary: #6366f1;
+    --accent: #4f46e5;
+    --bg-dark: #0b0f1a;
+    --bg-light: #f8fafc;
+    --card-dark: rgba(30, 41, 59, 0.7);
+    --card-light: rgba(255, 255, 255, 0.8);
+    --text-dark: #f1f5f9;
+    --text-light: #1e293b;
+    --transition: all 0.4s ease;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+
+/* BACKGROUND IMAGE STABIL */
+.main-bg {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat;
+    z-index: -2;
+}
+
+body.dark-mode { background-color: var(--bg-dark); color: var(--text-dark); }
+body.light-mode { background-color: var(--bg-light); color: var(--text-light); }
+
+body::after {
+    content: ""; position: fixed; top:0; left:0; width:100%; height:100%;
+    background: rgba(11, 15, 26, 0.85); /* Overlay agar teks terbaca */
+    z-index: -1;
+}
+body.light-mode::after { background: rgba(248, 250, 252, 0.9); }
+
+.container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+/* Navbar Rapi */
+.navbar { position: fixed; top: 0; width: 100%; height: 80px; z-index: 1000; border-bottom: 1px solid rgba(255,255,255,0.1); backdrop-filter: blur(10px); }
+.nav-wrapper { height: 100%; display: flex; justify-content: space-between; align-items: center; }
+.logo { display: flex; align-items: center; gap: 10px; cursor: pointer; font-size: 1.5rem; font-weight: 800; }
+.logo .icon { background: var(--primary); color: white; padding: 5px 12px; border-radius: 8px; }
+
+.nav-links { display: flex; list-style: none; gap: 30px; align-items: center; }
+.nav-links a { text-decoration: none; color: inherit; font-weight: 600; cursor: pointer; transition: var(--transition); opacity: 0.8; }
+.nav-links a:hover { opacity: 1; color: var(--primary); }
+
+.btn-cta { background: var(--primary); color: white !important; padding: 10px 22px; border-radius: 10px; font-weight: 700; opacity: 1 !important; }
+.theme-toggle { background: none; border: 1px solid rgba(255,255,255,0.2); color: inherit; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; }
+
+/* Konten */
+#content-root { padding-top: 130px; padding-bottom: 80px; min-height: 90vh; }
+.fade-in { animation: fadeIn 0.6s ease-in-out; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+.hero-text { text-align: center; margin-bottom: 60px; }
+.hero-text h1 { font-size: 3.5rem; font-weight: 800; margin-bottom: 20px; line-height: 1.2; }
+
+/* Grid & Cards */
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 25px; }
+.card { 
+    background: var(--card-dark); 
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 35px; border-radius: 24px; transition: var(--transition);
+}
+body.light-mode .card { background: var(--card-light); border-color: rgba(0,0,0,0.05); box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+.card:hover { transform: translateY(-10px); border-color: var(--primary); }
+
+.card h3 { margin-bottom: 15px; font-size: 1.5rem; }
+.card p { opacity: 0.7; line-height: 1.6; }
+.price { font-size: 2rem; font-weight: 800; color: var(--primary); margin: 20px 0; }
+
+/* Tombol Kembali */
+.back-nav { margin-bottom: 30px; cursor: pointer; display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--primary); }
+
+/* Form */
+.contact-form { max-width: 600px; margin: 0 auto; background: var(--card-dark); padding: 40px; border-radius: 24px; }
+body.light-mode .contact-form { background: var(--card-light); }
+input, select, textarea { 
+    width: 100%; padding: 15px; margin-bottom: 20px; border-radius: 12px; 
+    border: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.2); color: inherit; outline: none;
+}
+body.light-mode input, body.light-mode select, body.light-mode textarea { background: #fff; border-color: #ddd; }
+
+.float-btn {
+    position: fixed; bottom: 30px; right: 30px; width: 55px; height: 55px; 
+    background: var(--primary); color: white; border-radius: 50%; 
+    display: grid; place-items: center; cursor: pointer; box-shadow: 0 10px 20px rgba(0,0,0,0.3); z-index: 999;
+}
+.hidden { display: none; }
